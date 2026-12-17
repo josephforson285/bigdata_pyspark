@@ -37,3 +37,25 @@ The [Beats dataset](https://www.kaggle.com/caparrini/beatsdataset) has 2,300 ele
 Guessing at random would score about 4%, so the models learned real patterns, though many similar genres are still confused. Using all 71 features worked better for logistic regression than the 30 selected ones.
 
 ![Average tempo by genre](figures/bpm_by_genre.png)
+
+## Limitations
+
+- **Pandas and Spark load times are not directly comparable.** Pandas took 33.5 seconds and Spark 7.8, but Pandas loads all the data into memory, while Spark only scans it to work out column types and loads it later.
+- **Education levels are assumed.** The meaning of the codes was guessed, so those results may be mislabelled.
+- **The age and education question (Q8) was not completed.**
+- **Feature scaling and selection used the test songs too**, which can make the music results slightly optimistic.
+
+## Running the notebooks
+
+PySpark also needs Java installed.
+
+```bash
+git clone https://github.com/josephforson285/bigdata_pyspark.git
+cd bigdata_pyspark
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+mkdir data
+jupyter notebook
+```
+
+Put the datasets in `data/`. They are not included, but most are public on Kaggle: [PGA Tour](https://www.kaggle.com/bradklassen/pga-tour-20102018-data), [political tweets](https://www.kaggle.com/kapastor/democratvsrepublicantweets), [supermarket sales](https://www.kaggle.com/aungpyaeap/supermarket-sales), [UW-Madison courses](https://www.kaggle.com/Madgrades/uw-madison-courses) and [Beats](https://www.kaggle.com/caparrini/beatsdataset). The notebooks expect the file names used in the code, with the course files in `data/uw-madison-courses/`. The census file is not shared.
