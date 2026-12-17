@@ -1,0 +1,9 @@
+# datasets are kept out of Git
+data/
+*_parquet/
+
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+spark-warehouse/
